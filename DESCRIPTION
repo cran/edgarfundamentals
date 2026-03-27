@@ -1,8 +1,8 @@
 Package: edgarfundamentals
 Title: Retrieve Fundamental Financial Data from SEC 'EDGAR'
-Version: 0.1.1
+Version: 0.1.2
 Authors@R: person(
-    given   = "Robert",
+    given   = "Robert P",
     family  = "Schumaker",
     role    = c("aut", "cre"),
     email   = "rob.schumaker@gmail.com",
@@ -19,17 +19,17 @@ Description: Provides a simple, ticker-based interface for retrieving fundamenta
 License: MIT + file LICENSE
 Encoding: UTF-8
 RoxygenNote: 7.3.3
-Imports: dplyr (>= 1.1.0), httr (>= 1.4.0), jsonlite (>= 1.8.0), rlang,
-        tidyquant (>= 1.0.0)
+Depends: R (>= 4.1.0)
+Imports: cli, dplyr (>= 1.1.0), httr (>= 1.4.0), jsonlite (>= 1.8.0),
+        rlang, tidyquant (>= 1.0.0)
 Suggests: knitr, rmarkdown
 VignetteBuilder: knitr
 URL: https://github.com/robschumaker/edgarfundamentals
 BugReports: https://github.com/robschumaker/edgarfundamentals/issues
 NeedsCompilation: no
-Packaged: 2026-03-23 15:37:13 UTC; rschumaker
-Author: Robert Schumaker [aut, cre] (ORCID:
+Packaged: 2026-03-26 17:37:17 UTC; rschumaker
+Author: Robert P Schumaker [aut, cre] (ORCID:
     <https://orcid.org/0000-0003-2977-1856>)
-Maintainer: Robert Schumaker <rob.schumaker@gmail.com>
-Depends: R (>= 4.1.0)
+Maintainer: Robert P Schumaker <rob.schumaker@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-03-26 10:30:09 UTC
+Date/Publication: 2026-03-27 20:10:02 UTC
