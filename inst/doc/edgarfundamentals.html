@@ -48,9 +48,8 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
-html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -384,8 +383,9 @@ you can call it directly if you need the CIK for other purposes.</p>
 <div id="fundamentals-for-a-single-stock" class="section level2">
 <h2>Fundamentals for a Single Stock</h2>
 <p><code>get_fundamentals()</code> returns a named vector of key
-financial ratios derived from the most recent 10-K filing on or before
-<code>to_date</code>.</p>
+financial ratios derived from the most recent 10-K that had been
+<em>filed</em> on or before <code>to_date</code>, so the result contains
+only information that was public on that date.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">get_fundamentals</span>(<span class="st">&quot;LLY&quot;</span>, <span class="at">to_date =</span> <span class="st">&quot;2024-12-31&quot;</span>)</span></code></pre></div>
 <p>The returned vector contains:</p>
 <table>
@@ -455,10 +455,13 @@ financial ratios derived from the most recent 10-K filing on or before
 </tbody>
 </table>
 <p>Because ratios come from annual 10-K filings, they reflect the most
-recently completed fiscal year – not real-time values. The PE ratio is
-the only computed value that uses a live market price (via Yahoo
-Finance), so it will change daily even when the underlying 10-K data
-does not.</p>
+recent fiscal year whose 10-K was public on <code>to_date</code> – not
+real-time values. Every value is taken from that one fiscal year, so a
+concept the company did not report that year is <code>NA</code> rather
+than a figure from an earlier year. PE, PB and DIV use the closing price
+on or just before <code>to_date</code> (via Yahoo Finance), so with the
+default <code>to_date</code> they change daily even when the underlying
+10-K data does not.</p>
 </div>
 <div id="fundamentals-for-a-portfolio" class="section level2">
 <h2>Fundamentals for a Portfolio</h2>
@@ -529,10 +532,13 @@ When this occurs, verifying the company’s most recent 10-K directly on
 <code>edgar.sec.gov</code> will confirm whether the data exists under a
 different tag name.</p>
 <p>Additionally, EDGAR does not provide market-based ratios directly.
-Price-to-Book and Dividend Yield both require a current share price,
-which comes from Yahoo Finance via <code>tidyquant</code>. This means
-PE, PB, and DIV all reflect today’s price against the most recent annual
-filing data, which is standard practice for trailing ratios.</p>
+PE, Price-to-Book and Dividend Yield all require a share price, which
+comes from Yahoo Finance via <code>tidyquant</code>. The package uses
+the unadjusted closing price on or just before <code>to_date</code>
+against the latest annual filing available on that date, which is
+standard practice for trailing ratios. When a stock split falls between
+the 10-K and <code>to_date</code>, per-share figures are put on the same
+share basis as the price.</p>
 </div>
 
 
